@@ -90,6 +90,14 @@ switch($method)
         //recebe o id que vem com a url
         $id = $_GET['id'];
         //faz o comando sql
+        $stmt = conn->prepare("DELETE FROM wwwwww WHERE id=?");
+        //substitui parametros
+        $stmt->bind_param("i",$id);
+        //executa o comando sql
+        $stmt->execute();
+        //retorna o status ok para o frontend
+        echo json_encode(["status"=> "ok"]);
+        break;
 
 
 
